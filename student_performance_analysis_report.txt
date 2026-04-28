@@ -1,0 +1,346 @@
+STUDENT PERFORMANCE STATISTICAL ANALYSIS REPORT
+Dataset: student-mat.csv (Math grades, Portuguese schools)
+
+=== First 10 rows ===
+  school sex  age address famsize Pstatus  Medu  Fedu      Mjob      Fjob      reason guardian  traveltime  studytime  failures schoolsup famsup paid activities nursery higher internet romantic  famrel  freetime  goout  Dalc  Walc  health  absences  G1  G2  G3
+0     GP   F   18       U     GT3       A     4     4   at_home   teacher      course   mother           2          2         0       yes     no   no         no     yes    yes       no       no       4         3      4     1     1       3         6   5   6   6
+1     GP   F   17       U     GT3       T     1     1   at_home     other      course   father           1          2         0        no    yes   no         no      no    yes      yes       no       5         3      3     1     1       3         4   5   5   6
+2     GP   F   15       U     LE3       T     1     1   at_home     other       other   mother           1          2         3       yes     no  yes         no     yes    yes      yes       no       4         3      2     2     3       3        10   7   8  10
+3     GP   F   15       U     GT3       T     4     2    health  services        home   mother           1          3         0        no    yes  yes        yes     yes    yes      yes      yes       3         2      2     1     1       5         2  15  14  15
+4     GP   F   16       U     GT3       T     3     3     other     other        home   father           1          2         0        no    yes  yes         no     yes    yes       no       no       4         3      2     1     2       5         4   6  10  10
+5     GP   M   16       U     LE3       T     4     3  services     other  reputation   mother           1          2         0        no    yes  yes        yes     yes    yes      yes       no       5         4      2     1     2       5        10  15  15  15
+6     GP   M   16       U     LE3       T     2     2     other     other        home   mother           1          2         0        no     no   no         no     yes    yes      yes       no       4         4      4     1     1       3         0  12  12  11
+7     GP   F   17       U     GT3       A     4     4     other   teacher        home   mother           2          2         0       yes    yes   no         no     yes    yes       no       no       4         1      4     1     1       1         6   6   5   6
+8     GP   M   15       U     LE3       A     3     2  services     other        home   mother           1          2         0        no    yes  yes         no     yes    yes      yes       no       4         2      2     1     1       1         0  16  18  19
+9     GP   M   15       U     GT3       T     3     4     other     other        home   mother           1          2         0        no    yes  yes        yes     yes    yes      yes       no       5         5      1     1     1       5         0  14  15  15
+
+=== Last 5 rows ===
+    school sex  age address famsize Pstatus  Medu  Fedu      Mjob      Fjob  reason guardian  traveltime  studytime  failures schoolsup famsup paid activities nursery higher internet romantic  famrel  freetime  goout  Dalc  Walc  health  absences  G1  G2  G3
+390     MS   M   20       U     LE3       A     2     2  services  services  course    other           1          2         2        no    yes  yes         no     yes    yes       no       no       5         5      4     4     5       4        11   9   9   9
+391     MS   M   17       U     LE3       T     3     1  services  services  course   mother           2          1         0        no     no   no         no      no    yes      yes       no       2         4      5     3     4       2         3  14  16  16
+392     MS   M   21       R     GT3       T     1     1     other     other  course    other           1          1         3        no     no   no         no      no    yes       no       no       5         5      3     3     3       3         3  10   8   7
+393     MS   M   18       R     LE3       T     3     2  services     other  course   mother           3          1         0        no     no   no         no      no    yes      yes       no       4         4      1     3     4       5         0  11  12  10
+394     MS   M   19       U     LE3       T     1     1     other   at_home  course   father           1          1         0        no     no   no         no     yes    yes      yes       no       3         2      3     3     3       5         5   8   9   9
+
+=== DataFrame info ===
+<class 'pandas.DataFrame'>
+RangeIndex: 395 entries, 0 to 394
+Data columns (total 33 columns):
+ #   Column      Non-Null Count  Dtype
+---  ------      --------------  -----
+ 0   school      395 non-null    str  
+ 1   sex         395 non-null    str  
+ 2   age         395 non-null    int64
+ 3   address     395 non-null    str  
+ 4   famsize     395 non-null    str  
+ 5   Pstatus     395 non-null    str  
+ 6   Medu        395 non-null    int64
+ 7   Fedu        395 non-null    int64
+ 8   Mjob        395 non-null    str  
+ 9   Fjob        395 non-null    str  
+ 10  reason      395 non-null    str  
+ 11  guardian    395 non-null    str  
+ 12  traveltime  395 non-null    int64
+ 13  studytime   395 non-null    int64
+ 14  failures    395 non-null    int64
+ 15  schoolsup   395 non-null    str  
+ 16  famsup      395 non-null    str  
+ 17  paid        395 non-null    str  
+ 18  activities  395 non-null    str  
+ 19  nursery     395 non-null    str  
+ 20  higher      395 non-null    str  
+ 21  internet    395 non-null    str  
+ 22  romantic    395 non-null    str  
+ 23  famrel      395 non-null    int64
+ 24  freetime    395 non-null    int64
+ 25  goout       395 non-null    int64
+ 26  Dalc        395 non-null    int64
+ 27  Walc        395 non-null    int64
+ 28  health      395 non-null    int64
+ 29  absences    395 non-null    int64
+ 30  G1          395 non-null    int64
+ 31  G2          395 non-null    int64
+ 32  G3          395 non-null    int64
+dtypes: int64(16), str(17)
+memory usage: 102.0 KB
+
+
+Students with G3 < 10 OR absences > 10 (manual loop):
+  index=0 school=GP sex=F G3=6 absences=6
+  index=1 school=GP sex=F G3=6 absences=4
+  index=7 school=GP sex=F G3=6 absences=6
+  index=10 school=GP sex=F G3=9 absences=0
+  index=18 school=GP sex=M G3=5 absences=16
+  index=24 school=GP sex=F G3=8 absences=2
+  index=25 school=GP sex=F G3=8 absences=14
+  index=29 school=GP sex=M G3=11 absences=16
+  index=35 school=GP sex=F G3=6 absences=0
+  index=40 school=GP sex=F G3=11 absences=25
+  index=44 school=GP sex=F G3=9 absences=14
+  index=45 school=GP sex=F G3=6 absences=8
+  index=46 school=GP sex=F G3=11 absences=12
+  index=49 school=GP sex=F G3=7 absences=2
+  index=58 school=GP sex=M G3=9 absences=2
+  index=62 school=GP sex=F G3=9 absences=4
+  index=63 school=GP sex=F G3=9 absences=2
+  index=67 school=GP sex=F G3=6 absences=4
+  index=68 school=GP sex=F G3=8 absences=2
+  index=69 school=GP sex=F G3=16 absences=12
+  index=72 school=GP sex=F G3=5 absences=2
+  index=74 school=GP sex=F G3=11 absences=54
+  index=79 school=GP sex=F G3=5 absences=12
+  index=82 school=GP sex=F G3=6 absences=10
+  index=85 school=GP sex=F G3=8 absences=6
+  index=86 school=GP sex=F G3=6 absences=4
+  index=88 school=GP sex=M G3=10 absences=12
+  index=89 school=GP sex=M G3=7 absences=18
+  index=90 school=GP sex=F G3=8 absences=0
+  index=92 school=GP sex=F G3=6 absences=4
+  index=99 school=GP sex=F G3=8 absences=0
+  index=100 school=GP sex=M G3=5 absences=14
+  index=103 school=GP sex=F G3=6 absences=26
+  index=106 school=GP sex=F G3=8 absences=8
+  index=114 school=GP sex=M G3=9 absences=8
+  index=118 school=GP sex=M G3=8 absences=20
+  index=123 school=GP sex=M G3=13 absences=18
+  index=124 school=GP sex=F G3=8 absences=0
+  index=127 school=GP sex=F G3=9 absences=2
+  index=128 school=GP sex=M G3=0 absences=0
+  index=130 school=GP sex=F G3=0 absences=0
+  index=131 school=GP sex=F G3=0 absences=0
+  index=132 school=GP sex=F G3=12 absences=12
+  index=133 school=GP sex=F G3=11 absences=16
+  index=134 school=GP sex=M G3=0 absences=0
+  index=135 school=GP sex=F G3=0 absences=0
+  index=136 school=GP sex=M G3=0 absences=0
+  index=137 school=GP sex=F G3=0 absences=0
+  index=140 school=GP sex=M G3=0 absences=0
+  index=141 school=GP sex=M G3=9 absences=8
+  index=144 school=GP sex=M G3=0 absences=0
+  index=146 school=GP sex=F G3=0 absences=0
+  index=148 school=GP sex=M G3=0 absences=0
+  index=150 school=GP sex=M G3=0 absences=0
+  index=153 school=GP sex=M G3=0 absences=0
+  index=155 school=GP sex=M G3=8 absences=2
+  index=160 school=GP sex=M G3=0 absences=0
+  index=161 school=GP sex=M G3=7 absences=6
+  index=162 school=GP sex=M G3=0 absences=0
+  index=164 school=GP sex=M G3=7 absences=0
+  index=165 school=GP sex=M G3=12 absences=16
+  index=168 school=GP sex=F G3=0 absences=0
+  index=170 school=GP sex=M G3=0 absences=0
+  index=173 school=GP sex=F G3=0 absences=0
+  index=174 school=GP sex=F G3=9 absences=4
+  index=175 school=GP sex=M G3=9 absences=4
+  index=177 school=GP sex=M G3=6 absences=4
+  index=178 school=GP sex=M G3=9 absences=10
+  index=180 school=GP sex=M G3=8 absences=10
+  index=183 school=GP sex=F G3=8 absences=56
+  index=184 school=GP sex=F G3=12 absences=14
+  index=185 school=GP sex=M G3=11 absences=12
+  index=188 school=GP sex=F G3=9 absences=6
+  index=191 school=GP sex=F G3=9 absences=0
+  index=192 school=GP sex=M G3=8 absences=12
+  index=198 school=GP sex=F G3=18 absences=24
+  index=203 school=GP sex=F G3=6 absences=18
+  index=205 school=GP sex=F G3=9 absences=28
+  index=206 school=GP sex=F G3=7 absences=5
+  index=209 school=GP sex=F G3=7 absences=6
+  index=210 school=GP sex=F G3=8 absences=10
+  index=211 school=GP sex=M G3=13 absences=13
+  index=213 school=GP sex=M G3=8 absences=15
+  index=214 school=GP sex=F G3=10 absences=12
+  index=216 school=GP sex=F G3=4 absences=22
+  index=217 school=GP sex=M G3=8 absences=13
+  index=218 school=GP sex=F G3=8 absences=3
+  index=220 school=GP sex=F G3=6 absences=2
+  index=221 school=GP sex=F G3=0 absences=0
+  index=225 school=GP sex=F G3=7 absences=16
+  index=228 school=GP sex=M G3=9 absences=14
+  index=230 school=GP sex=F G3=14 absences=14
+  index=232 school=GP sex=M G3=9 absences=14
+  index=234 school=GP sex=M G3=6 absences=18
+  index=237 school=GP sex=F G3=12 absences=20
+  index=239 school=GP sex=M G3=0 absences=0
+  index=240 school=GP sex=M G3=12 absences=14
+  index=242 school=GP sex=M G3=0 absences=0
+  index=244 school=GP sex=F G3=0 absences=0
+  index=247 school=GP sex=M G3=8 absences=16
+  index=248 school=GP sex=M G3=5 absences=8
+  index=250 school=GP sex=M G3=8 absences=0
+  index=252 school=GP sex=M G3=8 absences=4
+  index=253 school=GP sex=M G3=8 absences=0
+  index=255 school=GP sex=M G3=8 absences=2
+  index=257 school=GP sex=M G3=11 absences=12
+  index=259 school=GP sex=F G3=0 absences=0
+  index=260 school=GP sex=F G3=18 absences=21
+  index=261 school=GP sex=M G3=8 absences=2
+  index=263 school=GP sex=F G3=9 absences=4
+  index=264 school=GP sex=F G3=0 absences=0
+  index=265 school=GP sex=M G3=17 absences=13
+  index=269 school=GP sex=F G3=0 absences=0
+  index=270 school=GP sex=F G3=9 absences=15
+  index=276 school=GP sex=F G3=9 absences=75
+  index=277 school=GP sex=M G3=9 absences=22
+  index=278 school=GP sex=F G3=8 absences=15
+  index=280 school=GP sex=M G3=8 absences=30
+  index=281 school=GP sex=M G3=10 absences=19
+  index=290 school=GP sex=M G3=11 absences=11
+  index=292 school=GP sex=F G3=13 absences=12
+  index=296 school=GP sex=F G3=0 absences=0
+  index=297 school=GP sex=F G3=8 absences=10
+  index=300 school=GP sex=F G3=11 absences=14
+  index=304 school=GP sex=M G3=13 absences=20
+  index=307 school=GP sex=M G3=8 absences=38
+  index=309 school=GP sex=F G3=10 absences=18
+  index=310 school=GP sex=F G3=0 absences=0
+  index=311 school=GP sex=F G3=13 absences=20
+  index=313 school=GP sex=F G3=11 absences=22
+  index=314 school=GP sex=F G3=13 absences=14
+  index=315 school=GP sex=F G3=11 absences=40
+  index=316 school=GP sex=F G3=0 absences=0
+  index=317 school=GP sex=F G3=9 absences=9
+  index=320 school=GP sex=F G3=13 absences=23
+  index=321 school=GP sex=F G3=9 absences=12
+  index=328 school=GP sex=F G3=9 absences=7
+  index=330 school=GP sex=M G3=8 absences=2
+  index=332 school=GP sex=F G3=0 absences=0
+  index=333 school=GP sex=F G3=0 absences=0
+  index=334 school=GP sex=F G3=0 absences=0
+  index=335 school=GP sex=F G3=15 absences=16
+  index=336 school=GP sex=F G3=13 absences=12
+  index=337 school=GP sex=F G3=0 absences=0
+  index=341 school=GP sex=M G3=0 absences=0
+  index=342 school=GP sex=M G3=15 absences=11
+  index=343 school=GP sex=F G3=0 absences=0
+  index=347 school=GP sex=M G3=9 absences=0
+  index=350 school=MS sex=M G3=8 absences=8
+  index=352 school=MS sex=M G3=8 absences=7
+  index=353 school=MS sex=M G3=8 absences=4
+  index=355 school=MS sex=F G3=9 absences=0
+  index=367 school=MS sex=F G3=0 absences=0
+  index=370 school=MS sex=F G3=9 absences=4
+  index=373 school=MS sex=F G3=5 absences=14
+  index=379 school=MS sex=F G3=10 absences=17
+  index=381 school=MS sex=M G3=7 absences=5
+  index=383 school=MS sex=M G3=0 absences=0
+  index=384 school=MS sex=M G3=5 absences=14
+  index=386 school=MS sex=F G3=6 absences=7
+  index=387 school=MS sex=F G3=0 absences=0
+  index=388 school=MS sex=F G3=8 absences=0
+  index=389 school=MS sex=F G3=0 absences=0
+  index=390 school=MS sex=M G3=9 absences=11
+  index=392 school=MS sex=M G3=7 absences=3
+  index=394 school=MS sex=M G3=9 absences=5
+Total matching rows: 166
+
+Missing values per column:
+  school: 0
+  sex: 0
+  age: 0
+  address: 0
+  famsize: 0
+  Pstatus: 0
+  Medu: 0
+  Fedu: 0
+  Mjob: 0
+  Fjob: 0
+  reason: 0
+  guardian: 0
+  traveltime: 0
+  studytime: 0
+  failures: 0
+  schoolsup: 0
+  famsup: 0
+  paid: 0
+  activities: 0
+  nursery: 0
+  higher: 0
+  internet: 0
+  romantic: 0
+  famrel: 0
+  freetime: 0
+  goout: 0
+  Dalc: 0
+  Walc: 0
+  health: 0
+  absences: 0
+  G1: 0
+  G2: 0
+  G3: 0
+Total missing cells: 0
+
+Missing-value fill demonstration (mean/median helpers):
+Demonstration DataFrame with missing numeric values:
+   score_a  score_b
+0     10.0      3.0
+1      NaN      5.0
+2     14.0      NaN
+3     12.0      1.0
+Manual 6mean of score_a (used for fill): 12.0000
+Manual median of score_b (used for fill): 3.0000
+After fill:
+   score_a  score_b
+0     10.0      3.0
+1     12.0      5.0
+2     14.0      3.0
+3     12.0      1.0
+
+Main DataFrame after attempted fill (unchanged if no NaNs):
+Shape: 395 rows x 38 columns
+
+Preview of derived columns (first 8 rows):
+  school  G1  G3  studytime Medu_cat Fedu_cat  StudyEfficiency  GradeImprovement  FamilySupportScore
+0     GP   5   6          2     High     High              3.0                 1                   3
+1     GP   5   6          2      Low      Low              3.0                 1                   4
+2     GP   7  10          2      Low      Low              5.0                 3                   3
+3     GP  15  15          3     High      Low              5.0                 0                   4
+4     GP   6  10          2   Medium   Medium              5.0                 4                   4
+5     GP  15  15          2     High   Medium              7.5                 0                   4
+6     GP  12  11          2      Low      Low              5.5                -1                   3
+7     GP   6   6          2     High     High              3.0                 0                   5
+
+Average G3 by mother's education (Medu) (Medu_cat, manual mean):
+  Low=9.412 Medium=10.303 High=11.763
+Logical check: Low < Medium < High is True (strict increase).
+
+Average G3 by father's education (Fedu) (Fedu_cat, manual mean):
+  Low=9.834 Medium=10.660 High=11.365
+Logical check: Low < Medium < High is True (strict increase).
+
+G3 converted to Python list; grade frequencies:
+Manual grade counts (G3 list length = 395):
+  Fail: 130
+  Pass: 192
+  Good: 73
+
+School grouping via filter() and map() (row index labels):
+  GP: 349 students; sample ids ['0', '1', '2']
+  MS: 46 students; sample ids ['349', '350', '351']
+
+Manual school grouping (dictionary + for-loop):
+  GP: 349 rows
+  MS: 46 rows
+
+G3 statistics — manual implementations:
+  mean=10.4152 median=11.0000 mode=10.0
+  min=0.0 max=20.0
+G3 statistics — pandas:
+  mean=10.4152 median=11.0000 mode=10.0
+  min=0.0000 max=20.0000
+Recursive sum check on first 5 G3 values: 47.0000
+Recursive length check (same slice): 5
+
+Grouped mean G3 (manual mean per group):
+  school GP: 10.4900 (n=349)
+  school MS: 9.8478 (n=46)
+  sex F: 9.9663
+  sex M: 10.9144
+  Medu_cat Low: 9.4121
+  Medu_cat Medium: 10.3030
+  Medu_cat High: 11.7634
+Pandas mean G3 by school (comparison):
+  GP: 10.4900
+  MS: 9.8478
+
+End of report.
